@@ -1,0 +1,23 @@
+cmake_minimum_required(VERSION 3.16)
+project(PrefetchParser CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+if(WIN32)
+  add_executable(PrefetchParser WIN32 src/main.cpp src/prefetch.cpp src/checks.cpp res/app.rc)
+  target_compile_definitions(PrefetchParser PRIVATE UNICODE _UNICODE _WIN32_WINNT=0x0A00)
+  target_link_libraries(PrefetchParser PRIVATE d2d1 dwrite windowscodecs comctl32 dwmapi wintrust crypt32 shell32 ole32 uuid advapi32 gdi32)
+  if(MSVC)
+    target_compile_options(PrefetchParser PRIVATE /utf-8 /W4)
+    target_link_options(PrefetchParser PRIVATE /ENTRY:wWinMainCRTStartup /MANIFEST:NO)
+    set_property(TARGET PrefetchParser PROPERTY MSVC_RUNTIME_LIBRARY "MultiThreaded")
+  else()
+    target_link_options(PrefetchParser PRIVATE -municode -static)
+  endif()
+endif()
+
+# Parser tests (any platform)
+add_executable(pf_dump tests/dump.cpp src/prefetch.cpp)
+add_executable(pf_fuzz tests/fuzz.cpp src/prefetch.cpp)
+add_executable(pf_test_core tests/test_core.cpp src/prefetch.cpp)

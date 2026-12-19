@@ -2,7 +2,7 @@
 
 <img src="res/app.ico" width="48">
 
-A fast viewer for Windows Prefetch (`.pf`) files, made for manual PC checks (screenshare). It shows which programs ran on the computer, when, from where, which files they loaded, and whether something was deleted, unsigned or changed afterwards. It also checks the computer for common ways of turning prefetch recording off ("bypasses").
+A fast viewer for Windows Prefetch (.pf) files, made for manual PC checks (screenshare) in FiveM and other games. It shows which programs ran on the computer, when, from where, which files they loaded, and whether something was deleted, unsigned or changed afterwards. It also checks the computer for common ways of turning prefetch recording off ("bypasses").
 
 - Single `.exe`, no installation, no third-party libraries
 - Interface drawn with its own Direct2D code (dark theme, Q blue accent)
